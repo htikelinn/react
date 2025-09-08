@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { RegisterDto } from "../dto/RegisterDto";
-import { registerApiCall } from "../service/AuthSrevice";
+import { registerApiCall } from "../service/AuthService";
 import { useNavigate } from "react-router-dom";
 
 export default function Register() {

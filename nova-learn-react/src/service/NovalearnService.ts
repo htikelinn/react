@@ -1,5 +1,5 @@
 import axios from "axios";
-import { getToken } from "./AuthSrevice";
+import { getToken } from "./AuthService";
 import type { CategoryDto } from "../dto/CategoryDto";
 import type { CourseDto } from "../dto/CourseDto";
 import type { CourseLessonDto } from "../dto/CourseLessonDto";

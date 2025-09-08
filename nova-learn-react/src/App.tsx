@@ -1,12 +1,19 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import Navbar from "./component/Navbar";
-import Home from "./component/Home";
-import { isLoggedIn } from "./service/AuthService";
-import Login from "./component/Login";
+import Navbar from "./components/Navbar";
+import Home from "./components/Home";
+import { isLoggedIn, isSiteOwner, isTeacher } from "./service/AuthService";
+import Login from "./components/Login";
 import { useState, type ReactElement } from "react";
-import Register from "./component/Register";
+import Register from "./components/Register";
 import type { CourseDto } from "./dto/CourseDto";
 import React from "react";
+import CreateCourse from "./components/CreateCourse";
+import DataEntry from "./components/DataEntry";
+import CourseTable from "./components/CourseTable";
+import CreateLessons from "./components/CreateLessons";
+import CreateLessonTable from "./components/CreateLessonTable";
+import Dashborard from "./components/Dashborard";
+import CartView from "./components/CartView";
 
 interface CartContextType {
   cartItems: CourseDto[];
@@ -24,73 +31,55 @@ export const CartContext = React.createContext<CartContextType>({
 
 
 export default function App() {
-
-  const [cartItems, setCartItem] = useState<CourseDto[]>([]);
-
+  const [cartItems, setCartItems] = useState<CourseDto[]>([]);
   const beLogin = isLoggedIn();
-  const addToCart = (course: CourseDto) => {
-    setCartItem([...cartItems, course]);
-  }
-  const removeFromCart = (course: CourseDto) => {
-    setCartItem(cartItems.filter(item => item.courseId !== course.courseId));
-  }
-  const clearCart = () => {
-    setCartItem([]);
-  }
+  const beTeacher = isTeacher();
+  const beSiteAdmin = isSiteOwner();
+
+  const addToCart = (item: CourseDto) => setCartItems([...cartItems, item]);
+  const removeFromCart = (item: CourseDto) => setCartItems([...cartItems.filter((i) => i.courseId !== item.courseId)]);
+  const clearCart = () => setCartItems([]);
 
   const cartContextValue: CartContextType = {
     cartItems,
     addToCart,
     removeFromCart,
     clearCart
+
   }
-  
 
   const AuthenticatedRoute = ({ children }: { children: ReactElement }) => {
-    return beLogin ? children : <Login />;
-    // java programmer write like this
-    // if (beLogin) {
-    //   return children;
-    // }
-    // return <Navigate to="/login" />
+    if (!beLogin) return <Login />;
+    return children;
   };
-
   return (
-    <div
-      style={{
-        minHeight: "100vh",
-        background: "linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%)",
-        display: "flex",
-        flexDirection: "column",
-      }}
-    >
-      <BrowserRouter>
-        <Navbar />
-        <div
-          style={{
-            flex: 1,
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            padding: "2rem",
-          }}
-        >
+    <div>
+      <CartContext.Provider value={cartContextValue}>
+        <BrowserRouter>
+          <Navbar />
           <Routes>
-            <Route
-              path="/"
-              element={
-                <AuthenticatedRoute>
-                  <Home />
-                </AuthenticatedRoute>
-              }
-            />
+            <Route path="/cart" element={<CartView />} />
+            <Route path="/" element={
+              <AuthenticatedRoute>
+                {(beSiteAdmin || beTeacher) ? <Dashborard /> : <Home />}
+              </AuthenticatedRoute>
+            } />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
-            {/* <Route path='/contact' element={<Contact />} />
-            <Route path='*' element={<NotFound />} /> */}
+            <Route path="/dashboard" element={
+              <AuthenticatedRoute>
+                {(beSiteAdmin || beTeacher) ? <Dashborard /> : <Home />}
+              </AuthenticatedRoute>
+            } >
+              {beTeacher ? <Route path="create-course" element={<CreateCourse />} /> : ""}
+              {beTeacher ? <Route path="data-entry" element={<DataEntry />} /> : ""}
+              {beTeacher ? <Route path="course-table" element={<CourseTable />} /> : ""}
+              {beTeacher ? <Route path="create-lessons/:id" element={<CreateLessons />} /> : ""}
+              {beTeacher ? <Route path="list-course-lessons/:id" element={<CreateLessonTable />} /> : ""}
+            </Route>
           </Routes>
-        </div>
-      </BrowserRouter>
+        </BrowserRouter>
+      </CartContext.Provider>
     </div>
-  );
+  )
 }

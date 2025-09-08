@@ -1,7 +1,7 @@
 
 import  { useState } from 'react';
 import { FaBookReader } from 'react-icons/fa';
-import { isTeacher } from '../service/AuthSrevice';
+import { isTeacher } from '../service/AuthService';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 
 const Dashboard = () => {

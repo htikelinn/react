@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
-import { isLoggedIn, isSiteOwner, isTeacher, logoutApiCall } from "../service/AuthSrevice"
+import { isLoggedIn, isSiteOwner, isTeacher, logoutApicall } from "../service/AuthService"
 import { useState } from "react";
 
 export default function Navbar() {
@@ -12,7 +12,7 @@ export default function Navbar() {
   const [showUserMenu, setShowUserMenu] = useState(false);
   
   const logoutHandler = () =>{
-     logoutApiCall();
+     logoutApicall();
      navigate("/login");
      window.location.reload();
   }

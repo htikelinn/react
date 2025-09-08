@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react"
 import type { CourseDto } from "../dto/CourseDto"
 import { deleteCourseApiCall, getAllCoursesByTeacherNameApiCall } from "../service/NovalearnService";
-import { getLoggedInUserName } from "../service/AuthSrevice";
+import { getLoggedInUserName } from "../service/AuthService";
 import { MdDeleteForever } from "react-icons/md";
 import { Link } from "react-router-dom";
 

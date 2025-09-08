@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type SetStateAction } from "react"
 import type { CategoryDto } from "../dto/CategoryDto";
 import { createCourseAipCall, getCategoriesApiCall } from "../service/NovalearnService";
-import { getLoggedInUserName } from "../service/AuthSrevice";
+import { getLoggedInUserName } from "../service/AuthService";
 
 export default function CreateCourse() {
   const [categories, setCategories] = useState<CategoryDto[]>([]);
