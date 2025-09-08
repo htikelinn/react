@@ -3,11 +3,48 @@ import Navbar from "./component/Navbar";
 import Home from "./component/Home";
 import { isLoggedIn } from "./service/AuthService";
 import Login from "./component/Login";
-import type { ReactElement } from "react";
+import { useState, type ReactElement } from "react";
 import Register from "./component/Register";
+import type { CourseDto } from "./dto/CourseDto";
+import React from "react";
+
+interface CartContextType {
+  cartItems: CourseDto[];
+  addToCart: (course: CourseDto) => void;
+  removeFromCart: (course: CourseDto) => void;
+  clearCart: () => void;
+}
+
+export const CartContext = React.createContext<CartContextType>({
+  cartItems: [],
+  addToCart: () => { },
+  removeFromCart: () => { },
+  clearCart: () => { },
+});
+
 
 export default function App() {
+
+  const [cartItems, setCartItem] = useState<CourseDto[]>([]);
+
   const beLogin = isLoggedIn();
+  const addToCart = (course: CourseDto) => {
+    setCartItem([...cartItems, course]);
+  }
+  const removeFromCart = (course: CourseDto) => {
+    setCartItem(cartItems.filter(item => item.courseId !== course.courseId));
+  }
+  const clearCart = () => {
+    setCartItem([]);
+  }
+
+  const cartContextValue: CartContextType = {
+    cartItems,
+    addToCart,
+    removeFromCart,
+    clearCart
+  }
+  
 
   const AuthenticatedRoute = ({ children }: { children: ReactElement }) => {
     return beLogin ? children : <Login />;

@@ -2,7 +2,4 @@
 	"name": "React",
 	"image": "node:latest",
 	"workspaceFolder": "/workspaces",
-	"settings": {
-		"terminal.integrated.defaultProfile.linux": "bash"
-	}
 }
