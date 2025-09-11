@@ -1,0 +1,9 @@
+
+@import "tailwindcss";
+@plugin "daisyui";
+
+html{
+background: green;
+/* background: transparent;
+background: repeat scroll 0% 0% / auto padding-box border-box none transparent; */
+}

@@ -1,5 +1,0 @@
-{
-	"name": "React",
-	"image": "node:latest",
-	"workspaceFolder": "/workspaces",
-}

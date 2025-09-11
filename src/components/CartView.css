@@ -1,0 +1,45 @@
+.cart-table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.cart-table th, .cart-table td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: center;
+}
+
+.cart-table th {
+  background-color: #f0f0f0;
+}
+
+.cart-table td {
+  background-color: #fff;
+}
+
+.course-info {
+  margin-bottom: 10px;
+}
+
+.course-info h2 {
+  font-size: 16px;
+  margin-top: 0;
+}
+
+.course-info p {
+  font-size: 14px;
+  color: #666;
+}
+
+.remove-button {
+  background-color: #f44336;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.remove-button:hover {
+  background-color: #e91e63;
+}
